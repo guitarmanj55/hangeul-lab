@@ -111,7 +111,8 @@ a{color:inherit;}
 }
 
 /* ============ SHELL ============ */
-#app{max-width:920px; margin:0 auto; padding:0 16px calc(96px + env(safe-area-inset-bottom));}
+/* Sideways, the Dynamic Island takes 62px off each side */
+#app{max-width:920px; margin:0 auto; padding:0 max(16px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));}
 .topbar{
   position:sticky; top:0; z-index:20; background:var(--paper); border-bottom:1px solid var(--line);
   padding:calc(12px + env(safe-area-inset-top)) 4px 12px; display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -793,8 +794,8 @@ function romanizeSelection(ini,vow,fin){
 /* =====================================================================
    STATE / PERSISTENCE
    ===================================================================== */
-var APP_VERSION = "1.9.1";
-var APP_WHATS_NEW = "buttons are easier to tap";
+var APP_VERSION = "1.9.2";
+var APP_WHATS_NEW = "sideways, nothing hides behind the Dynamic Island";
 var STORAGE_KEY = "hangeullab_progress_v1";
 var SCHEMA = 2;
 var state = loadState();
