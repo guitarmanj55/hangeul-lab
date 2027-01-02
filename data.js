@@ -443,7 +443,7 @@ var DIALOGUES = [
     {who:"you",kr:"아니요, 포장이요.",rm:"aniyo, pojangiyo.",en:"No, to go."},
     {who:"them",kr:"사천오백 원입니다.",rm:"sacheon-obaek wonimnida.",en:"That's 4,500 won."},
     {who:"you",kr:"카드로 할게요.",rm:"kadeuro halgeyo.",en:"I'll pay by card."}]},
-  {id:"d_restaurant",title:"Eating out",them:"Staff",lines:[
+  {id:"d_restaurant",title:"Eating out",them:"Staff",voice:"Mrs. Kim",lines:[
     {who:"them",kr:"몇 분이세요?",rm:"myeot buniseyo?",en:"How many people?"},
     {who:"you",kr:"두 명이요.",rm:"du myeongiyo.",en:"Two."},
     {who:"you",kr:"저기요! 메뉴 주세요.",rm:"jeogiyo! menyu juseyo.",en:"Excuse me! The menu, please."},
@@ -451,7 +451,7 @@ var DIALOGUES = [
     {who:"them",kr:"네, 잠시만요.",rm:"ne, jamsimanyo.",en:"Sure, one moment."},
     {who:"you",kr:"물 좀 주세요.",rm:"mul jom juseyo.",en:"Some water, please."},
     {who:"you",kr:"잘 먹었습니다!",rm:"jal meogeotseumnida!",en:"Thank you for the meal! (said when leaving)"}]},
-  {id:"d_taxi",title:"Taking a taxi",them:"Driver",lines:[
+  {id:"d_taxi",title:"Taking a taxi",them:"Driver",voice:"Minho",lines:[
     {who:"them",kr:"어디로 가세요?",rm:"eodiro gaseyo?",en:"Where to?"},
     {who:"you",kr:"해운대로 가 주세요.",rm:"haeundaero ga juseyo.",en:"To Haeundae, please."},
     {who:"you",kr:"얼마나 걸려요?",rm:"eolmana geollyeoyo?",en:"How long will it take?"},
