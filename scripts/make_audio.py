@@ -70,6 +70,16 @@ def number_texts() -> list[str]:
     return json.loads(out.decode("utf-8"))
 
 
+def dialogue_keys() -> list[str]:
+    """Clip names for the other person's lines: "<conversation id>|<text>", because two people can say the same line."""
+    out = subprocess.run(
+        ["node", "-e", "const D=new Function(require('fs').readFileSync('data.js','utf8')+';return DIALOGUES')();"
+         "process.stdout.write(JSON.stringify(D.flatMap(d=>d.lines.filter(l=>l.who!=='you').map(l=>d.id+'|'+l.kr))))"],
+        cwd=ROOT, capture_output=True, check=True,
+    ).stdout
+    return list(dict.fromkeys(json.loads(out.decode("utf-8"))))
+
+
 def spoken_form(text: str) -> str:
     # "제 이름은 ~예요" is a template; drop the placeholder so the voice reads it cleanly.
     return text.replace("~", "").strip()
@@ -97,11 +107,12 @@ async def main(force: bool) -> None:
     texts = collect_texts()
     sem = asyncio.Semaphore(6)
     made = sum(await asyncio.gather(*(make_clip(t, sem, force) for t in texts)))
-    clips = {fnv1a(t): t for t in texts if (AUDIO / f"{fnv1a(t)}.mp3").exists()}
+    # The other person's clips come from ElevenLabs, not this script: list the ones that exist, never remake them.
+    clips = {fnv1a(t): t for t in texts + dialogue_keys() if (AUDIO / f"{fnv1a(t)}.mp3").exists()}
     index = {"voice": VOICE, "rate": RATE, "clips": clips}
     (AUDIO / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(texts)} texts, {made} new clips, {len(clips)} in audio/index.json")
-    if len(clips) < len(texts):
+    if any(fnv1a(t) not in clips for t in texts):
         sys.exit(1)
 
 

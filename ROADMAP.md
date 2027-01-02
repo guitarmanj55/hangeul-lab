@@ -1,6 +1,12 @@
 # Roadmap
 
 ## Done
+### v1.10: Speak your side
+- [x] Role-play replaces the conversation quiz: they speak, you answer aloud from the English, record it, compare, and mark yourself
+- [x] Lines you miss come back in the daily reviews (`dl_` items)
+- [x] Conversation pages show Korean first; tap a line for its meaning
+- [x] Fixed the empty card on Today; Practise fits one screen; every button is at least 44px
+- [x] The phone test covers every inner page, and role-play with a pretend microphone
 ### v1.8: Numbers, typing and a calendar
 - [x] Numbers drill in Practise: prices, times and counting (and ages), Hangeul → figure and figure → Hangeul; wrong answers are the real mix-ups (이 잔 for 두 잔, 셋 시 for 세 시)
 - [x] Course unit 25, "Numbers in real life": one step each for prices, time and counting
@@ -73,6 +79,7 @@
 - [x] Installable on a phone home screen, working offline (web app manifest + service worker)
 
 ## Ideas
+- [ ] Different voices for the other person in each conversation (Min chosen for the café barista; 15 more lines and five voices to go)
 - [ ] Automatic cross-device sync (needs a small backend; Copy/Paste covers it for now)
 - [ ] Numbers beyond the drill: phone numbers, dates (시월 이십이 일) and floors, maybe as review items
 - [ ] Typing feeds the reviews: a word typed right on its due day counts as a review
