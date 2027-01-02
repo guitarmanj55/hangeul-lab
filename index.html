@@ -145,7 +145,7 @@ nav.tabs button{
 nav.tabs button svg{width:24px; height:24px;}
 nav.tabs button.active{color:var(--indigo);}
 nav.tabs button:not(.active):hover{color:var(--ink-1);}
-.back-link{background:none; border:none; padding:0; margin:18px 0 -8px; font-size:13px; font-weight:600; color:var(--indigo); cursor:pointer;}
+.back-link{background:none; border:none; padding:0 12px 0 0; min-height:44px; margin:4px 0 -20px; position:relative; font-size:13px; font-weight:600; color:var(--indigo); cursor:pointer;}
 .today-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:20px 0 14px;}
 .today-head h2{font-size:24px;}
 .goal-card{display:flex; align-items:center; gap:16px; margin-bottom:14px;}
@@ -229,13 +229,25 @@ section.view.active{display:block; animation:rise .28s ease both;}
 .step-row .state{font-family:var(--font-mono); font-size:14px; min-width:22px; text-align:center;}
 .step-row.next{box-shadow:inset 3px 0 0 var(--indigo);}
 .dlg{display:flex; flex-direction:column; gap:10px; margin-bottom:14px;}
-.bubble{max-width:86%; padding:10px 14px; border-radius:14px; background:var(--paper-raised); border:1px solid var(--line); cursor:pointer; align-self:flex-start;}
+.bubble{font:inherit; text-align:left; max-width:86%; padding:10px 14px; border-radius:14px; background:var(--paper-raised); border:1px solid var(--line); cursor:pointer; align-self:flex-start;}
 .bubble.you{align-self:flex-end; background:var(--indigo-tint); border-color:var(--indigo-tint);}
 .bubble.playing{outline:2px solid var(--gold);}
 .bubble .who{font-family:var(--font-mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3);}
 .bubble .k{font-family:var(--font-kr-serif); font-size:18px; color:var(--ink-1);}
 .bubble .r{font-family:var(--font-mono); font-size:11px; color:var(--ink-3);}
 .bubble .e{font-size:13px; color:var(--ink-2);}
+.bubble span{display:block;}
+.voice-credit{font-size:11.5px; color:var(--ink-3); margin:-6px 0 12px;}
+.rp-cue{font-family:var(--font-display); font-size:24px; font-weight:600; line-height:1.3; text-align:center; margin:8px 0 14px;}
+.rp-row{justify-content:center; align-items:center; margin-top:12px;}
+.rp-hint, .rp-answer{font-family:var(--font-kr-serif); text-align:center; line-height:1.35; word-break:keep-all; overflow-wrap:anywhere;}
+.rp-hint{font-size:20px; color:var(--ink-2);}
+.rp-answer{font-size:28px; font-weight:600; color:var(--indigo);}
+.rp-rom{font-family:var(--font-mono); font-size:12.5px; color:var(--ink-3); text-align:center; margin-top:2px;}
+.grade-row.rp-marks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.rp-missed{font-size:13px; color:var(--ink-2); text-align:center; margin:18px 0 10px;}
+.debug-box{position:fixed; left:8px; right:8px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:90; margin:0; padding:8px 10px; border-radius:8px;
+  background:rgba(0,0,0,.85); color:#9fe8b0; font:11px/1.45 var(--font-mono); white-space:pre-wrap; max-height:32vh; overflow:auto; user-select:text; -webkit-user-select:text;}
 .known-toggle.on{background:var(--celadon-tint); border-color:var(--celadon); color:var(--celadon);}
 
 .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
@@ -243,23 +255,24 @@ section.view.active{display:block; animation:rise .28s ease both;}
 .stat .n{font-family:var(--font-display); font-size:26px; font-weight:600; line-height:1;}
 .stat .l{font-size:11px; color:var(--ink-3); margin-top:4px;}
 
-.module-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0;}
-@media (max-width:640px){.module-row{grid-template-columns:1fr;}}
-.module-card{cursor:pointer; transition:border-color .15s, transform .1s;}
-.module-card:hover{border-color:var(--indigo); transform:translateY(-1px);}
-.module-card .top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;}
-.module-card .icon{
-  width:38px; height:38px; border-radius:var(--radius); display:flex; align-items:center; justify-content:center;
+.tile-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-rows:minmax(108px,auto); gap:10px; margin:14px 0 0;}
+.tile{
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:2px; text-align:left; font:inherit; color:var(--ink-1);
+  background:var(--paper-raised); border:1px solid var(--line); border-radius:var(--radius-lg); box-shadow:var(--shadow); padding:12px 14px; cursor:pointer;
+}
+.tile:hover{border-color:var(--indigo);}
+.tile .icon{
+  width:36px; height:36px; border-radius:var(--radius); display:flex; align-items:center; justify-content:center;
   font-family:var(--font-kr-serif); font-size:18px; font-weight:700;
 }
-.module-card h3{font-size:16px; margin-bottom:4px;}
-.module-card p{font-size:12.5px; color:var(--ink-2); margin:0 0 12px;}
+.tile .t{font-family:var(--font-display); font-size:16px; font-weight:600; margin-top:auto;}
+.tile .s{font-size:12px; color:var(--ink-2);}
 .progress-track{height:5px; background:var(--line-soft); border-radius:3px; overflow:hidden;}
 .progress-fill{height:100%; background:var(--indigo); border-radius:3px; transition:width .4s ease;}
-.module-card .meta{display:flex; justify-content:space-between; margin-top:8px; font-family:var(--font-mono); font-size:11px; color:var(--ink-3);}
 
 .section-head{display:flex; align-items:baseline; justify-content:space-between; margin:28px 0 12px;}
 .section-head h2{font-size:17px;}
+.section-head > .btn{flex-shrink:0; white-space:nowrap;}
 .section-head .eyebrow{margin-bottom:2px; display:block;}
 
 /* ============ HANGUL GRID ============ */
@@ -288,7 +301,7 @@ section.view.active{display:block; animation:rise .28s ease both;}
   background:var(--paper-raised); border-radius:var(--radius-lg); box-shadow:var(--shadow); max-width:440px; width:100%;
   padding:26px; max-height:88vh; max-height:88dvh; overflow-y:auto; position:relative;
 }
-.modal .close{position:absolute; top:14px; right:14px; background:none; border:none; font-size:20px; color:var(--ink-3); cursor:pointer; line-height:1;}
+.modal .close{position:absolute; top:6px; right:6px; width:44px; height:44px; background:none; border:none; font-size:20px; color:var(--ink-3); cursor:pointer; line-height:1;}
 .modal .big-glyph{font-family:var(--font-kr-serif); font-size:80px; font-weight:700; text-align:center; color:var(--indigo); line-height:1; margin:6px 0 4px;}
 .modal .romanization{text-align:center; font-size:14px; color:var(--ink-2); margin:0 0 16px; padding:0 8px; line-height:1.5;}
 .mnemonic{background:var(--gold-tint); border-left:3px solid var(--gold); padding:12px 14px; border-radius:0 4px 4px 0; font-size:13.5px; color:var(--ink-1); margin-bottom:14px;}
@@ -348,7 +361,7 @@ section.view.active{display:block; animation:rise .28s ease both;}
 .grade-btn.easy{color:var(--celadon); border-color:var(--celadon-tint);}
 .grade-btn.easy:hover{background:var(--celadon-tint);}
 .sound-btn{
-  width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--paper-raised);
+  width:44px; height:44px; flex-shrink:0; border-radius:50%; border:1px solid var(--line); background:var(--paper-raised);
   cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:15px; color:var(--indigo);
 }
 .listen-play{width:84px; height:84px; font-size:30px; margin:0 auto; display:flex;}
@@ -372,7 +385,7 @@ section.view.active{display:block; animation:rise .28s ease both;}
 
 /* ============ VOCAB LIST ============ */
 .category-strip{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px;}
-.category-strip button{
+.category-strip button{min-height:44px; min-width:44px;
   flex:0 0 auto; font-size:12.5px; padding:8px 13px; border-radius:20px; border:1px solid var(--line);
   background:var(--paper-raised); color:var(--ink-2); cursor:pointer; white-space:nowrap;
 }
@@ -448,6 +461,10 @@ section.view.active{display:block; animation:rise .28s ease both;}
 /* Immersive home-screen app: no rubber-band or pull-to-refresh, no double-tap zoom,
    no grey tap flash, no long-press menu or text selection on controls. */
 html, body { overscroll-behavior: none; }
+/* Practise is a menu: it fits an upright phone, so it doesn't scroll there. */
+@media (orientation:portrait) and (min-height:780px) { html.locked { overflow: hidden; } }
+/* A class that sets display would otherwise win over the hidden attribute and leave an empty box. */
+[hidden] { display: none !important; }
 html { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button, a, label, summary, nav, [role="button"], [role="tab"] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 </style>
@@ -483,55 +500,15 @@ button, a, label, summary, nav, [role="button"], [role="tab"] { -webkit-touch-ca
   <section class="view" id="view-practise">
     <div class="section-head"><div><span class="eyebrow">Free practice</span><h2>Practise</h2></div></div>
     <p style="font-size:13px;color:var(--ink-2);margin:-4px 0 0;">Everything outside the course, whenever you want extra practice.</p>
-    <div class="module-row">
-      <div class="card module-card" data-goto="hangul">
-        <div class="top"><div class="icon" style="background:var(--indigo-tint); color:var(--indigo-ink);">가</div><span class="pill new" id="hangulPill">Start here</span></div>
-        <h3>Hangeul letters</h3>
-        <p>14 consonants, 10 vowels, and the doubled/compound forms &mdash; with shape mnemonics and a syllable builder.</p>
-        <div class="progress-track"><div class="progress-fill" id="hangulProgress" style="width:0%"></div></div>
-        <div class="meta"><span id="hangulMeta">0 of 40 introduced</span><span id="hangulDueMeta">0 due</span></div>
-      </div>
-      <div class="card module-card" data-goto="vocab">
-        <div class="top"><div class="icon" style="background:var(--dancheong-tint); color:var(--dancheong);">말</div><span class="pill" id="vocabPill">Locked</span></div>
-        <h3>Survival vocab</h3>
-        <p>Greetings, numbers, food, transport, money, and emergency phrases &mdash; the words you need on the ground.</p>
-        <div class="progress-track"><div class="progress-fill" id="vocabProgress" style="width:0%"></div></div>
-        <div class="meta"><span id="vocabMeta">0 of 0 introduced</span><span id="vocabDueMeta">0 due</span></div>
-      </div>
-      <div class="card module-card" data-goto="read">
-        <div class="top"><div class="icon" style="background:var(--celadon-tint); color:var(--celadon);">읽</div></div>
-        <h3>Reading &amp; sound rules</h3>
-        <p>Real signs, menus and Busan place names, plus the rules for why Korean isn't always said the way it's spelled.</p>
-        <div class="progress-track"><div class="progress-fill" id="readProgress" style="width:0%"></div></div>
-        <div class="meta"><span id="readMeta">0 of 0 rules practised</span></div>
-      </div>
-      <div class="card module-card" data-goto="grammar">
-        <div class="top"><div class="icon" style="background:var(--gold-tint); color:var(--gold);">문</div></div>
-        <h3>Grammar basics</h3>
-        <p>Sentence order, the core particles, polite verb endings, past and future, negation, requests, linking words and counters.</p>
-        <div class="progress-track"><div class="progress-fill" id="grammarProgress" style="width:0%"></div></div>
-        <div class="meta"><span id="grammarMeta">0 of 0 lessons done</span></div>
-      </div>
-          <div class="card module-card" id="tileListen">
-        <div class="top"><div class="icon" style="background:var(--indigo-tint); color:var(--indigo-ink);">듣</div></div>
-        <h3>Listening</h3>
-        <p>Hear a letter or word and pick what you heard, including the tricky ㄱ/ㅋ/ㄲ-style pairs.</p>
-      </div>
-      <div class="card module-card" data-goto="speak">
-        <div class="top"><div class="icon" style="background:var(--dancheong-tint); color:var(--dancheong);">말</div></div>
-        <h3>Speaking</h3>
-        <p>Hear a native speaker, record yourself, and compare the two back to back.</p>
-      </div>
-      <div class="card module-card" data-goto="numbers">
-        <div class="top"><div class="icon" style="background:var(--gold-tint); color:var(--gold);">셋</div></div>
-        <h3>Numbers</h3>
-        <p>Prices, times and counting: when it's 하나, 둘, 셋 and when it's 일, 이, 삼.</p>
-      </div>
-      <div class="card module-card" data-goto="typing">
-        <div class="top"><div class="icon" style="background:var(--celadon-tint); color:var(--celadon);">쓰</div></div>
-        <h3>Typing</h3>
-        <p>Hear a word and spell it on the Korean keyboard. Works in the home-screen app.</p>
-      </div>
+    <div class="tile-grid">
+      <button type="button" class="tile" data-goto="hangul"><span class="icon" style="background:var(--indigo-tint); color:var(--indigo-ink);">가</span><span class="t">Letters</span><span class="s" id="hangulMeta"></span></button>
+      <button type="button" class="tile" data-goto="vocab"><span class="icon" style="background:var(--dancheong-tint); color:var(--dancheong);">말</span><span class="t">Vocab</span><span class="s" id="vocabMeta"></span></button>
+      <button type="button" class="tile" data-goto="read"><span class="icon" style="background:var(--celadon-tint); color:var(--celadon);">읽</span><span class="t">Reading &amp; rules</span><span class="s" id="readMeta"></span></button>
+      <button type="button" class="tile" data-goto="grammar"><span class="icon" style="background:var(--gold-tint); color:var(--gold);">문</span><span class="t">Grammar</span><span class="s" id="grammarMeta"></span></button>
+      <button type="button" class="tile" id="tileListen"><span class="icon" style="background:var(--indigo-tint); color:var(--indigo-ink);">듣</span><span class="t">Listening</span><span class="s">Hear it, pick it</span></button>
+      <button type="button" class="tile" data-goto="speak"><span class="icon" style="background:var(--dancheong-tint); color:var(--dancheong);">말</span><span class="t">Speaking</span><span class="s">Record and compare</span></button>
+      <button type="button" class="tile" data-goto="numbers"><span class="icon" style="background:var(--gold-tint); color:var(--gold);">셋</span><span class="t">Numbers</span><span class="s">Prices, times, counts</span></button>
+      <button type="button" class="tile" data-goto="typing"><span class="icon" style="background:var(--celadon-tint); color:var(--celadon);">쓰</span><span class="t">Typing</span><span class="s">Hear it, spell it</span></button>
     </div>
   </section>
 
@@ -766,6 +743,7 @@ button, a, label, summary, nav, [role="button"], [role="tab"] { -webkit-touch-ca
 
 <div class="overlay" id="letterOverlay"><div class="modal" id="letterModal"></div></div>
 <div class="toast" id="toast"></div>
+<pre class="debug-box" id="debugBox" hidden></pre>
 
 <script src="data.js"></script>
 <script src="srs.js"></script>
@@ -901,8 +879,8 @@ function similarity(a,b){
   var d=levenshtein(a,b);
   return 1 - d/Math.max(a.length,b.length,1);
 }
-function byId(id){ return HANGUL_BY_ID[id] || VOCAB_BY_ID[id] || READING_BY_ID[id] || GRAMMAR_ITEM_BY_ID[id] || RULE_ITEM_BY_ID[id]; }
-var HANGUL_BY_ID={}, VOCAB_BY_ID={}, READING_BY_ID={}, GRAMMAR_ITEM_BY_ID={}, RULE_ITEM_BY_ID={};
+function byId(id){ return HANGUL_BY_ID[id] || VOCAB_BY_ID[id] || READING_BY_ID[id] || GRAMMAR_ITEM_BY_ID[id] || RULE_ITEM_BY_ID[id] || DIALOGUE_ITEM_BY_ID[id]; }
+var HANGUL_BY_ID={}, VOCAB_BY_ID={}, READING_BY_ID={}, GRAMMAR_ITEM_BY_ID={}, RULE_ITEM_BY_ID={}, DIALOGUE_ITEM_BY_ID={};
 HANGUL.forEach(function(h){ HANGUL_BY_ID[h.id]=h; });
 VOCAB.forEach(function(v){ VOCAB_BY_ID[v.id]=v; });
 READING.forEach(function(r){ READING_BY_ID[r.id]=r; });
@@ -912,17 +890,23 @@ LESSONS.forEach(function(l){ l.quiz.forEach(function(it, i){ GRAMMAR_ITEM_BY_ID[
 /* Each sound-rule example is a review item too, saved as rx_<rule id>_<example index>. */
 function ruleItemId(r, i){ return "rx_"+r.id+"_"+i; }
 RULES.forEach(function(r){ r.examples.forEach(function(e, i){ RULE_ITEM_BY_ID[ruleItemId(r,i)] = {rule:r, example:e}; }); });
+/* Your lines in a conversation, saved as dl_<conversation id>_<line index> once you miss one in role-play. */
+function dialogueItemId(d, i){ return "dl_"+d.id+"_"+i; }
+DIALOGUES.forEach(function(d){ d.lines.forEach(function(l, i){
+  if(l.who==="you") DIALOGUE_ITEM_BY_ID[dialogueItemId(d,i)] = {dialogue:d, line:l, index:i, before: i && d.lines[i-1].who!=="you" ? i-1 : null};
+}); });
 function itemKind(id){
   if(HANGUL_BY_ID[id]) return "hangul";
   if(VOCAB_BY_ID[id]) return "vocab";
   if(READING_BY_ID[id]) return "read";
   if(GRAMMAR_ITEM_BY_ID[id]) return "grammar";
   if(RULE_ITEM_BY_ID[id]) return "rule";
+  if(DIALOGUE_ITEM_BY_ID[id]) return "dialogue";
   return null;
 }
-/* Everything the daily reviews cover: letters, words, reading items, grammar sentences and sound-rule examples. */
+/* Everything the daily reviews cover: letters, words, reading items, grammar sentences, sound-rule examples and missed conversation lines. */
 var REVIEW_IDS = [].concat(HANGUL.map(function(h){ return h.id; }), VOCAB.map(function(v){ return v.id; }),
-  READING.map(function(r){ return r.id; }), Object.keys(GRAMMAR_ITEM_BY_ID), Object.keys(RULE_ITEM_BY_ID));
+  READING.map(function(r){ return r.id; }), Object.keys(GRAMMAR_ITEM_BY_ID), Object.keys(RULE_ITEM_BY_ID), Object.keys(DIALOGUE_ITEM_BY_ID));
 function dueReviewIds(){ return REVIEW_IDS.filter(isDue); }
 
 /* =====================================================================
@@ -933,6 +917,8 @@ var TAB_PARENT = { "step":"course", "review":"home",
   "hangul":"practise", "builder":"practise", "hangul-drill":"practise", "vocab":"practise", "vocab-drill":"practise",
   "read":"practise", "reading":"practise", "grammar":"practise", "listen":"practise", "speak":"practise", "numbers":"practise", "typing":"practise" };
 function goto(view){
+  stopAllAudio();
+  document.documentElement.classList.toggle("locked", view==="practise");
   $all(".view").forEach(function(v){ v.classList.remove("active"); });
   var el = $("#view-"+view);
   if(el) el.classList.add("active");
@@ -957,14 +943,13 @@ function goto(view){
 /* =====================================================================
    RENDER — HOME
    ===================================================================== */
+function tileStatus(due, seen, total, fresh){ return !seen ? fresh : (due ? due+" due" : seen+" of "+total+" met"); }
 function renderHome(){
   renderCourseCard();
   var hangulSeen = HANGUL.filter(function(h){ return state.items[h.id] && state.items[h.id].seen; });
   var hangulDue = HANGUL.filter(function(h){ return isDue(h.id); });
-  var hangulMastered = HANGUL.filter(function(h){ return isMastered(h.id); });
   var vocabSeen = VOCAB.filter(function(v){ return state.items[v.id] && state.items[v.id].seen; });
   var vocabDue = VOCAB.filter(function(v){ return isDue(v.id); });
-  var vocabMastered = VOCAB.filter(function(v){ return isMastered(v.id); });
 
   var allDue = dueReviewIds().length;
   $("#streakN").textContent = state.streak||0;
@@ -973,24 +958,14 @@ function renderHome(){
   $("#statLetters").textContent = hangulSeen.length+"/"+HANGUL.length;
   $("#statWords").textContent = vocabSeen.length+"/"+VOCAB.length;
 
-  $("#hangulProgress").style.width = Math.round(100*hangulSeen.length/HANGUL.length)+"%";
-  $("#hangulMeta").textContent = hangulSeen.length+" of "+HANGUL.length+" introduced";
-  $("#hangulDueMeta").textContent = hangulDue.length+" due";
+  $("#hangulMeta").textContent = tileStatus(hangulDue.length, hangulSeen.length, HANGUL.length, "Start here");
   $("#hangulDrillCount").textContent = hangulDue.length;
-  $("#hangulPill").textContent = hangulSeen.length===0 ? "Start here" : (hangulDue.length>0 ? hangulDue.length+" due" : "On track");
-  $("#hangulPill").className = "pill " + (hangulSeen.length===0?"new":(hangulDue.length>0?"due":"mastered"));
 
-  $("#vocabProgress").style.width = Math.round(100*vocabSeen.length/VOCAB.length)+"%";
-  $("#vocabMeta").textContent = vocabSeen.length+" of "+VOCAB.length+" introduced";
-  $("#vocabDueMeta").textContent = vocabDue.length+" due";
+  $("#vocabMeta").textContent = tileStatus(vocabDue.length, vocabSeen.length, VOCAB.length, hangulSeen.length<14 ? "Letters first" : "Ready to start");
   $("#vocabDrillCount").textContent = vocabDue.length;
   var rulesDone = RULES.filter(function(r){ return state.done[r.id]; }).length, lessonsDone = LESSONS.filter(function(l){ return state.done[l.id]; }).length;
-  $("#readProgress").style.width = Math.round(100*rulesDone/RULES.length)+"%";
-  $("#readMeta").textContent = rulesDone+" of "+RULES.length+" sound rules done";
-  $("#grammarProgress").style.width = Math.round(100*lessonsDone/LESSONS.length)+"%";
+  $("#readMeta").textContent = rulesDone+" of "+RULES.length+" rules done";
   $("#grammarMeta").textContent = lessonsDone+" of "+LESSONS.length+" lessons done";
-  $("#vocabPill").textContent = vocabSeen.length===0 ? (hangulSeen.length<14?"Start with Hangeul":"Ready") : (vocabDue.length>0?vocabDue.length+" due":"On track");
-  $("#vocabPill").className = "pill " + (vocabSeen.length===0?"learning":(vocabDue.length>0?"due":"mastered"));
 
   renderToday(allDue, hangulSeen.length, vocabSeen.length);
 }
@@ -1139,7 +1114,7 @@ function renderVocab(){
       else { pill="learning"; pillLabel="learning"; }
     }
     return '<div class="vocab-row"><span class="g kr">'+v.kr+'</span><span class="mid"><span class="rom mono">'+v.rm+'</span><br><span class="en">'+v.en+'</span></span>'
-      + '<button type="button" class="sound-btn" data-say="'+v.kr+'" style="width:32px;height:32px;font-size:13px;">🔊</button>'
+      + '<button type="button" class="sound-btn" data-say="'+v.kr+'">🔊</button>'
       + '<span class="pill '+pill+'">'+pillLabel+'</span></div>';
   }).join("");
   $all("[data-say]", $("#vocabList")).forEach(function(el){ el.onclick=function(){ speak(el.dataset.say); }; });
@@ -1191,6 +1166,7 @@ function renderDrillCard(){
   var id = drill.queue[drill.pos];
   if(itemKind(id)==="grammar"){ var g = GRAMMAR_ITEM_BY_ID[id]; return renderQuizReview(wrap, id, grammarQuestions([{quiz:[g.quiz]}])[0], "Grammar · "+g.lesson.title); }
   if(itemKind(id)==="rule"){ var rx = RULE_ITEM_BY_ID[id]; return renderQuizReview(wrap, id, ruleQuestions([{title:rx.rule.title, examples:[rx.example]}])[0], "Sound rule · "+rx.rule.title); }
+  if(itemKind(id)==="dialogue") return renderLineReview(wrap, id);
   /* Teach first: a never-seen item opens already turned over, so you meet it before being tested. */
   var isNew = !state.items[id] || !state.items[id].seen;
   if(isNew){ markSeenNow(id); consumeIntroBudget(1); saveState(); }
@@ -1236,6 +1212,25 @@ function renderDrillCard(){
       renderDrillCard();
     };
   });
+}
+/* A conversation line you missed: hear the line before it, say yours from the English, then check and grade. */
+function renderLineReview(wrap, id){
+  var it = DIALOGUE_ITEM_BY_ID[id], d = it.dialogue;
+  wrap.innerHTML = progressBar(drill.pos, drill.queue.length)
+    + (it.before===null ? '' : '<div class="dlg">'+bubbleHtml(d, it.before)+'</div>')
+    + '<div class="card">'+cueHtml(d.title+" · say it aloud", it.line.en)+'<div id="dlAnswer"><div class="btn-row rp-row"><button type="button" class="btn" id="dlReveal">Show answer</button></div></div></div>'
+    + '<div class="grade-row" id="gradeRow" hidden>'
+    + [["again","Again","forgot"],["hard","Hard","shaky"],["good","Good","got it"],["easy","Easy","instant"]].map(function(g, n){
+        return '<button type="button" class="grade-btn '+g[0]+'" data-g="'+n+'">'+g[1]+'<span class="k">'+g[2]+'</span></button>'; }).join("")+'</div>';
+  var play = wireBubbles(d, wrap);
+  if(it.before===null) stopLines(); else play([it.before]);
+  $("#dlReveal").onclick = function(){
+    $("#dlAnswer").innerHTML = lineAnswerHtml(it.line)+'<div class="btn-row rp-row"><button type="button" class="sound-btn" id="dlHear" aria-label="Hear the answer">🔊</button></div>';
+    $("#dlHear").onclick = function(){ play([it.index]); };
+    $("#gradeRow", wrap).hidden = false;
+    play([it.index]);
+  };
+  $all("[data-g]", wrap).forEach(function(b){ b.onclick = function(){ stopLines(); gradeItem(id, +b.dataset.g); drill.pos++; renderDrillCard(); }; });
 }
 /* A grammar sentence or sound-rule example in the reviews: pick the answer. Wrong = Again; right = choose Hard / Good / Easy. */
 function renderQuizReview(wrap, id, q, eyebrow){
@@ -1498,7 +1493,7 @@ function openLesson(kind, id, from){
   $("#lessonTitle").textContent = l.title;
   var rows = l.examples.map(function(e){
     return '<div class="vocab-row"><span class="g kr" style="font-size:18px;min-width:auto;">'+e.kr+(e.said ? ' <span class="said">['+e.said+']</span>' : '')+'</span><span class="mid"><span class="rom mono">'+e.rm+'</span><br><span class="en">'+e.en+'</span></span>'
-      + '<button type="button" class="sound-btn" data-say="'+e.kr+'" style="width:32px;height:32px;font-size:13px;">🔊</button><span></span></div>';
+      + '<button type="button" class="sound-btn" data-say="'+e.kr+'">🔊</button><span></span></div>';
   }).join("");
   var n = kind==="rule" ? l.examples.length : l.quiz.length;
   $("#lessonBody").innerHTML = (PLAIN[l.id] ? '<div class="mnemonic"><strong>In plain English:</strong> '+PLAIN[l.id]+'</div>' : '')
@@ -1742,21 +1737,155 @@ function wordsForUnit(a){
   return (unitWordsCache[a] = words);
 }
 
-/* ---- dialogue playback through one element, so iOS allows the whole chain from one tap ---- */
-var seqPlayer = new Audio();
-function playLines(texts, rate, onLine){
-  var k = 0;
+/* ---- dialogue playback through one element, so iOS allows the whole chain from one tap.
+   Each item is {url, fallback}: if a clip is missing its fallback plays, and the chain always moves on. ---- */
+var seqPlayer = new Audio(), seqRun = 0;
+function stopLines(){ seqRun++; seqPlayer.onended = seqPlayer.onerror = null; seqPlayer.pause(); }
+function playLines(items, rate, onLine){
+  stopLines();
   if(clipPlayer) clipPlayer.pause();
+  var run = seqRun, k = 0;
   function next(){
-    if(k >= texts.length){ if(onLine) onLine(-1); return; }
+    if(run!==seqRun) return;
+    if(k >= items.length){ if(onLine) onLine(-1); return; }
     if(onLine) onLine(k);
+    play(items[k].url, items[k].fallback);
+  }
+  function play(url, fallback){
     seqPlayer.onended = function(){ k++; setTimeout(next, 450); };
-    seqPlayer.onerror = function(){ k++; next(); };
-    seqPlayer.src = clipUrl(texts[k]);
+    seqPlayer.onerror = function(){ dbg("line clip failed"); if(fallback) play(fallback, null); else { k++; next(); } };
+    seqPlayer.src = url;
     seqPlayer.playbackRate = seqPlayer.defaultPlaybackRate = rate || state.audioRate || 1;
-    var p = seqPlayer.play(); if(p && p.catch) p.catch(function(){});
+    var p = seqPlayer.play(); if(p && p.catch) p.catch(function(e){ dbg("line play: "+e.name); });
   }
   next();
+}
+/* Conversations with a `voice` have their own clips for the other person, named by conversation id
+   plus text, because two people can say the same line. Your lines use the app's usual voice. */
+function lineAudio(d, l){
+  var usual = clipUrl(l.kr);
+  return l.who==="you" || !d.voice ? {url:usual, fallback:null} : {url:clipUrl(d.id+"|"+l.kr), fallback:usual};
+}
+
+/* ---- conversation lines: Korean first; a tap plays the line and shows what it means ---- */
+function bubbleHtml(d, i){
+  var l = d.lines[i];
+  return '<button type="button" class="bubble'+(l.who==="you"?" you":"")+'" data-line="'+i+'"><span class="who">'+(l.who==="you"?"You":d.them)+'</span><span class="k">'+l.kr+'</span>'
+    + '<span class="more" hidden><span class="r">'+l.rm+'</span><span class="e">'+l.en+'</span></span></button>';
+}
+/* Returns play(line indexes, rate), which lights up each bubble as it speaks. */
+function wireBubbles(d, root){
+  var bubbles = $all("[data-line]", root);
+  function play(idx, rate){
+    playLines(idx.map(function(i){ return lineAudio(d, d.lines[i]); }), rate, function(k){
+      bubbles.forEach(function(el){ el.classList.toggle("playing", k>=0 && +el.dataset.line===idx[k]); });
+    });
+  }
+  bubbles.forEach(function(el){ el.onclick = function(){ $(".more", el).hidden = false; play([+el.dataset.line]); }; });
+  return play;
+}
+function cueHtml(eyebrow, en){ return '<div class="eyebrow" style="text-align:center;">'+eyebrow+'</div><p class="rp-cue">“'+en+'”</p>'; }
+function lineAnswerHtml(l){ return '<div class="rp-answer">'+l.kr+'</div><div class="rp-rom">'+l.rm+'</div>'; }
+
+function renderConversation(wrap, d){
+  wrap.innerHTML = (d.voice ? '<p class="voice-credit">Voices: elevenlabs.io</p>' : '')
+    + '<div class="btn-row" style="margin-bottom:12px;"><button type="button" class="btn ghost" id="dlgPlay">▶ Play it all</button><button type="button" class="btn ghost" id="dlgSlow">🐢 Slowly</button><button type="button" class="btn ghost" id="dlgAll">Show all</button></div>'
+    + '<div class="dlg">'+d.lines.map(function(l, i){ return bubbleHtml(d, i); }).join("")+'</div>'
+    + '<p style="font-size:12px;color:var(--ink-3);text-align:center;margin:0 0 12px;">Tap a line to hear it and see what it means.</p>'
+    + '<div class="btn-row" style="justify-content:center;"><button type="button" class="btn" id="dlgStart">Start role-play →</button></div>';
+  var play = wireBubbles(d, wrap), all = d.lines.map(function(l, i){ return i; });
+  $("#dlgPlay").onclick = function(){ play(all); };
+  $("#dlgSlow").onclick = function(){ play(all, 0.7); };
+  $("#dlgAll").onclick = function(){
+    var open = this.textContent==="Show all";
+    $all(".more", wrap).forEach(function(m){ m.hidden = !open; });
+    this.textContent = open ? "Hide all" : "Show all";
+  };
+  $("#dlgStart").onclick = function(){ startRolePlay(wrap, d); };
+}
+
+/* ---- role-play: they speak, you answer aloud from the English, then mark yourself ---- */
+var roleRec = null, roleUI = null;
+function startRolePlay(wrap, d){
+  var turns = SRS.roleTurns(d.lines), total = turns.filter(function(t){ return t.you!==null; }).length;
+  var pos = 0, marked = 0, missed = [], play;
+  if(!roleRec) roleRec = makeRecorder({
+    onState:function(s){ roleUI.state(s); }, onReady:function(){ roleUI.ready(); }, onError:function(e){ roleUI.error(e); }
+  });
+  $("#stepIntro").innerHTML = "";
+
+  function draw(){
+    var t = turns[pos], me = t.you===null ? null : d.lines[t.you], hints = 0;
+    wrap.innerHTML = progressBar(Math.min(marked, total-1), total)
+      + (t.before.length ? '<div class="dlg">'+t.before.map(function(i){ return bubbleHtml(d, i); }).join("")+'</div>'
+          + '<div class="btn-row" style="margin-bottom:14px;"><button type="button" class="sound-btn" id="rpHear" aria-label="Hear it again">🔊</button><button type="button" class="sound-btn" id="rpSlow" aria-label="Hear it slowly">🐢</button></div>' : '')
+      + (me ? '<div class="card">'+cueHtml(t.before.length ? "Your turn" : (pos ? "You carry on" : "You start"), me.en)
+          + '<div id="rpHintText"></div><div id="rpNote"></div><div id="rpControls">'
+          + '<div class="btn-row rp-row"><button type="button" class="btn" id="rpRecord">⏺ Record</button><button type="button" class="btn ghost" id="rpAnswer">Show answer</button></div>'
+          + '<div class="btn-row rp-row"><button type="button" class="btn ghost" id="rpHint">Hint</button></div></div></div>'
+        : '<div class="btn-row rp-row"><button type="button" class="btn" id="rpFinish">Finish →</button></div>');
+    play = wireBubbles(d, wrap);
+    window.scrollTo(0, 0);
+    if(t.before.length){
+      $("#rpHear").onclick = function(){ play(t.before); };
+      $("#rpSlow").onclick = function(){ play(t.before, 0.7); };
+      play(t.before);
+    } else stopLines();
+    if(!me){ $("#rpFinish").onclick = finish; return; }
+
+    $("#rpHint").onclick = function(){
+      hints++;
+      $("#rpHintText").innerHTML = '<div class="rp-hint">'+me.kr+'</div>'+(hints>1 ? '<div class="rp-rom">'+me.rm+'</div>' : '');
+      if(hints>1) this.hidden = true; else this.textContent = "How do I say that?";
+    };
+    $("#rpAnswer").onclick = function(){ roleRec.reset(); answer(false); play([t.you]); };
+    if(!roleRec.supported()){ $("#rpRecord").hidden = true; note("Recording isn't supported here. Say it aloud, then tap Show answer."); }
+    $("#rpRecord").onclick = function(){ $("#rpNote").innerHTML = ""; roleRec.toggle(); };
+    roleUI = {
+      state:function(s){
+        var b = $("#rpRecord"); if(!b) return;
+        b.textContent = s==="recording" ? "⏹ Stop" : (s==="asking" ? "Waiting for the mic…" : "⏺ Record");
+        b.classList.toggle("danger", s==="recording");
+      },
+      ready:function(){ answer(true); roleRec.playPair(clipUrl(me.kr)); },
+      error:function(e){ note(e==="blocked" ? "Microphone access was blocked. You can still say it and tap Show answer." : "That didn't record. You can still say it and tap Show answer."); }
+    };
+    function note(msg){ $("#rpNote").innerHTML = '<div class="unsupported-note">'+msg+'</div>'; }
+    function answer(recorded){
+      $("#rpHintText").innerHTML = $("#rpNote").innerHTML = "";
+      $("#rpControls").innerHTML = lineAnswerHtml(me)
+        + '<div class="btn-row rp-row"><button type="button" class="sound-btn" id="rpNative" aria-label="Hear the answer">🔊</button><button type="button" class="sound-btn" id="rpNativeSlow" aria-label="Hear the answer slowly">🐢</button>'
+        + (recorded ? '<button type="button" class="btn ghost" id="rpBoth">▶ Answer, then mine</button>' : '')+'</div>'
+        + '<div class="grade-row rp-marks"><button type="button" class="grade-btn again" id="rpAgain">Again<span class="k">comes back in reviews</span></button><button type="button" class="grade-btn good" id="rpGot">Got it<span class="k">said it right</span></button></div>';
+      $("#rpNative").onclick = function(){ roleRec.pause(); play([t.you]); };
+      $("#rpNativeSlow").onclick = function(){ roleRec.pause(); play([t.you], 0.7); };
+      if(recorded) $("#rpBoth").onclick = function(){ roleRec.playPair(clipUrl(me.kr)); };
+      $("#rpAgain").onclick = function(){ mark(false); };
+      $("#rpGot").onclick = function(){ mark(true); };
+    }
+  }
+  function mark(gotIt){
+    var i = turns[pos].you;
+    roleRec.reset();
+    marked++;
+    if(!gotIt) missed.push(i);
+    if(SRS.markRoleLine(state.items, dialogueItemId(d, i), gotIt, Date.now())){ logStudy(1); touchStreak(); saveState(); }
+    if(marked===total) completeStep();
+    pos++;
+    if(pos<turns.length) draw(); else finish();
+  }
+  function finish(){
+    stopLines();
+    stepDoneScreen(wrap, "You got "+(total-missed.length)+" of "+total+".");
+    var extra = document.createElement("div");
+    extra.innerHTML = (missed.length ? '<p class="rp-missed">These come back in your reviews:</p><div class="dlg">'+missed.map(function(i){ return bubbleHtml(d, i); }).join("")+'</div>' : '')
+      + '<div class="btn-row rp-row"><button type="button" class="btn ghost" id="rpRestart">Go again</button></div>';
+    wrap.appendChild(extra);
+    wireBubbles(d, extra);
+    $("#rpRestart").onclick = function(){ startRolePlay(wrap, d); };
+    window.scrollTo(0, 0);
+  }
+  draw();
 }
 
 function openStep(a, b){
@@ -1834,33 +1963,7 @@ function openStep(a, b){
     }, "Check yourself →");
   }
 
-  else if(s.type==="dialogue"){
-    var d = DIALOGUE_BY_ID[s.id];
-    wrap.innerHTML = '<div class="dlg">'+d.lines.map(function(l, k){
-        return '<div class="bubble'+(l.who==="you"?" you":"")+'" data-line="'+k+'"><div class="who">'+(l.who==="you"?"You":d.them)+'</div><div class="k">'+l.kr+'</div><div class="r">'+l.rm+'</div><div class="e">'+l.en+'</div></div>';
-      }).join("")+'</div>'
-      + '<div class="btn-row" style="justify-content:center;"><button type="button" class="btn ghost" id="dlgPlay">▶ Play it all</button><button type="button" class="btn ghost" id="dlgSlow">🐢 Slowly</button><button type="button" class="btn" id="dlgPractise">Practise your lines →</button></div>'
-      + '<p style="font-size:12px;color:var(--ink-3);text-align:center;margin-top:10px;">Tap any line to hear it.</p>';
-    var bubbles = $all("[data-line]", wrap);
-    var highlight = function(k){ bubbles.forEach(function(el, j){ el.classList.toggle("playing", j===k); }); };
-    bubbles.forEach(function(el){ el.onclick=function(){ playLines([d.lines[+el.dataset.line].kr], null, function(k){ highlight(k<0?-1:+el.dataset.line); }); }; });
-    $("#dlgPlay").onclick = function(){ playLines(d.lines.map(function(l){ return l.kr; }), null, highlight); };
-    $("#dlgSlow").onclick = function(){ playLines(d.lines.map(function(l){ return l.kr; }), 0.7, highlight); };
-    $("#dlgPractise").onclick = function(){
-      seqPlayer.pause();
-      var otherYou = []; DIALOGUES.forEach(function(x){ x.lines.forEach(function(l){ if(l.who==="you") otherYou.push(l.kr); }); });
-      var qs = [];
-      d.lines.forEach(function(l, k){
-        if(l.who!=="you") return;
-        var prev = d.lines[k-1];
-        qs.push({ prompt:prev ? '<span style="font-size:22px;">'+prev.kr+'</span> <button type="button" class="sound-btn" data-say="'+prev.kr+'" style="vertical-align:middle;">🔊</button>' : '<span style="font-family:var(--font-kr-sans);font-size:18px;">'+l.en+'</span>',
-          sub:(prev ? (prev.who==="you" ? "You said that. What do you say next?" : d.them+': "'+prev.en+'" What do you say?') : "How do you start?"),
-          options:distinctOptions(l.kr, d.lines.filter(function(x){ return x.who==="you"; }).map(function(x){ return x.kr; }).concat(pick(otherYou, 4)), 3),
-          answer:l.kr, audio:l.kr, firstAudio:prev && prev.who!=="you" ? prev.kr : null, after:l.en, miss:{label:l.kr, sub:l.en} });
-      });
-      stepQuiz(wrap, qs);
-    };
-  }
+  else if(s.type==="dialogue") renderConversation(wrap, DIALOGUE_BY_ID[s.id]);
 
   else if(s.type==="numbers"){
     var nm = NUMBER_MODE_BY_ID[s.mode], pool = KO.numberItems(s.mode);
@@ -1878,8 +1981,8 @@ function openStep(a, b){
     wrap.innerHTML = '<div class="vocab-list" style="margin-bottom:14px;">'+KNOWN_CHECK.map(function(id){
         var v = VOCAB_BY_ID[id];
         return '<div class="vocab-row" style="grid-template-columns:1fr auto auto;"><span class="mid"><span class="g kr" style="font-size:18px;">'+v.kr+'</span><br><span class="en">'+v.en+'</span></span>'
-          + '<button type="button" class="sound-btn" data-say="'+v.kr+'" style="width:32px;height:32px;font-size:13px;">🔊</button>'
-          + '<button type="button" class="btn ghost known-toggle'+(ticked[id]?" on":"")+'" data-known="'+id+'" style="font-size:12px;padding:7px 10px;">'+(ticked[id]?"✓ I say this":"I say this")+'</button></div>';
+          + '<button type="button" class="sound-btn" data-say="'+v.kr+'">🔊</button>'
+          + '<button type="button" class="btn ghost known-toggle'+(ticked[id]?" on":"")+'" data-known="'+id+'" style="font-size:12px;padding:7px 10px;white-space:nowrap;">'+(ticked[id]?"✓ I say this":"I say this")+'</button></div>';
       }).join("")+'</div><div class="btn-row" style="justify-content:center;"><button type="button" class="btn" id="knownSave">Save and continue</button></div>';
     wireAudio(wrap);
     $all("[data-known]", wrap).forEach(function(b){ b.onclick=function(){
@@ -2165,62 +2268,139 @@ function setupSpeakingControls(){
   };
 }
 
-/* Record & compare: record yourself, play it back next to the native clip.
-   Needs no speech service, so it works on any phone with a mic, offline too. */
-var recording = { rec:null, url:null, timer:null };
-function resetRecording(){
-  if(recording.rec && recording.rec.state==="recording") recording.rec.stop();
-  if(recording.url){ URL.revokeObjectURL(recording.url); recording.url=null; }
-  var p=$("#recPlay"); if(p) p.hidden = true;
-}
-function setupRecordCompare(){
-  var btn=$("#recBtn"), play=$("#recPlay");
-  if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder)){ btn.disabled=true; btn.textContent="Recording isn't supported here"; return; }
+/* Recorder shared by Speaking and role-play: record yourself, then hear the native clip and yours.
+   Needs no speech service, so it works on any phone with a mic, offline too. Recordings stay in memory.
+   Handlers: onState("idle" | "asking" | "recording"), onReady(), onError("blocked" | "failed"). */
+var recorders = [];
+function makeRecorder(h){
   /* iOS only lets audio play from a tap, and a recording finishes asynchronously (or on the
      6-second timer). So one player is unlocked by the tap and reused for both clips. */
-  var player = new Audio(), unlocked = false;
+  var player = new Audio(), unlocked = false, status = "idle", session = 0;
+  var mr = null, stream = null, timer = null, gap = null, url = null;
   player.setAttribute("playsinline", "");
+  function supported(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+  function setStatus(s){ if(s===status) return; status = s; dbg("mic "+s); h.onState(s); }
   function unlock(){
     if(unlocked) return;
     unlocked = true;
     player.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
-    var p = player.play(); if(p && p.catch) p.catch(function(){});
+    var p = player.play(); if(p && p.catch) p.catch(function(e){ dbg("unlock: "+e.name); });
   }
+  function release(s){ if(s) s.getTracks().forEach(function(t){ t.stop(); }); }
+  function pause(){ clearTimeout(gap); player.onended = player.onerror = null; player.pause(); }
   function playSrc(src, then){
-    player.onended = then || null;
-    player.onerror = then || null;
+    var moved = false;
+    function on(){ if(moved) return; moved = true; if(then) then(); }
+    player.onended = on;
+    player.onerror = function(){ dbg("play failed"); on(); };
     player.src = src;
-    var p = player.play(); if(p && p.catch) p.catch(function(){ if(then) then(); });
+    var p = player.play(); if(p && p.catch) p.catch(function(e){ dbg("play: "+e.name); if(e.name!=="AbortError") on(); });
   }
-  function compareNow(){
-    if(!recording.url) return;
+  function playPair(nativeUrl){
+    if(!url) return;
+    stopLines();
     if(clipPlayer) clipPlayer.pause();
-    playSrc(clipUrl(speakCurrent.kr), function(){ setTimeout(function(){ playSrc(recording.url, null); }, 350); });
-  }
-  play.onclick = function(){ unlock(); compareNow(); };
-  btn.onclick = function(){
+    pause();
     unlock();
-    if(recording.rec && recording.rec.state==="recording"){ recording.rec.stop(); return; }
-    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
-      resetRecording();
-      var chunks=[], mr=new MediaRecorder(stream);
-      recording.rec = mr;
-      mr.ondataavailable = function(e){ if(e.data.size) chunks.push(e.data); };
-      mr.onstop = function(){
-        clearTimeout(recording.timer);
-        stream.getTracks().forEach(function(t){ t.stop(); });
-        btn.textContent = "⏺ Record yourself"; btn.classList.remove("danger");
-        if(!chunks.length) return;
-        recording.url = URL.createObjectURL(new Blob(chunks, {type: mr.mimeType || "audio/mp4"}));
-        play.hidden = false;
-        compareNow();
+    playSrc(nativeUrl, function(){ gap = setTimeout(function(){ if(url) playSrc(url, null); }, 350); });
+  }
+  /* Stop everything and drop the recording. Anything still on its way (the permission prompt, the
+     recorder's last event) belongs to an old session and is ignored when it arrives. */
+  function reset(){
+    session++;
+    clearTimeout(timer);
+    pause();
+    var old = mr; mr = null;
+    if(old && old.state==="recording") old.stop();
+    release(stream); stream = null;
+    if(url){ URL.revokeObjectURL(url); url = null; }
+    setStatus("idle");
+  }
+  function fail(mine, e){
+    if(mine!==session) return;
+    dbg("mic error: "+(e && e.name));
+    reset();
+    h.onError(e && e.name==="NotAllowedError" ? "blocked" : "failed");
+  }
+  function toggle(){
+    if(status==="asking") return;
+    if(status==="recording"){ mr.stop(); return; }
+    reset();
+    stopLines();
+    if(clipPlayer) clipPlayer.pause();
+    unlock();
+    var mine = session;
+    setStatus("asking");
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      if(mine!==session){ release(s); return; }
+      stream = s;
+      var chunks = [], rec = mr = new MediaRecorder(s);
+      rec.ondataavailable = function(e){ if(e.data.size) chunks.push(e.data); };
+      rec.onstop = function(){
+        release(s);
+        if(mine!==session) return;
+        clearTimeout(timer);
+        stream = mr = null;
+        var blob = new Blob(chunks, {type: rec.mimeType || "audio/mp4"});
+        dbg("recorded "+blob.size+" bytes, "+blob.type);
+        setStatus("idle");
+        if(!blob.size){ h.onError("failed"); return; }
+        url = URL.createObjectURL(blob);
+        h.onReady();
       };
-      mr.start();
-      btn.textContent = "⏹ Stop"; btn.classList.add("danger");
-      recording.timer = setTimeout(function(){ if(mr.state==="recording") mr.stop(); }, 6000);
-    }).catch(function(){ toast("Microphone access was blocked", 3500); });
-  };
+      rec.start();
+      setStatus("recording");
+      timer = setTimeout(function(){ if(rec.state==="recording") rec.stop(); }, 6000);
+    }).catch(function(e){ fail(mine, e); });
+  }
+  var api = {supported:supported, toggle:toggle, playPair:playPair, pause:pause, reset:reset, busy:function(){ return status==="recording"; }};
+  recorders.push(api);
+  return api;
 }
+/* Changing page silences everything and lets go of the microphone. */
+function stopAllAudio(){
+  stopLines();
+  if(clipPlayer) clipPlayer.pause();
+  recorders.forEach(function(r){ r.reset(); });
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden) recorders.forEach(function(r){ if(r.busy()) r.reset(); });
+});
+
+var speakRec = null;
+function resetRecording(){
+  if(speakRec) speakRec.reset();
+  $("#recPlay").hidden = true;
+}
+function setupRecordCompare(){
+  var btn=$("#recBtn"), play=$("#recPlay");
+  speakRec = makeRecorder({
+    onState:function(s){
+      btn.textContent = s==="recording" ? "⏹ Stop" : (s==="asking" ? "Waiting for the mic…" : "⏺ Record yourself");
+      btn.classList.toggle("danger", s==="recording");
+    },
+    onReady:function(){ play.hidden = false; speakRec.playPair(clipUrl(speakCurrent.kr)); },
+    onError:function(e){ toast(e==="blocked" ? "Microphone access was blocked" : "That didn't record. Try again.", 3500); }
+  });
+  if(!speakRec.supported()){ btn.disabled=true; btn.textContent="Recording isn't supported here"; return; }
+  play.onclick = function(){ speakRec.playPair(clipUrl(speakCurrent.kr)); };
+  btn.onclick = function(){ play.hidden = true; speakRec.toggle(); };
+}
+
+/* Audio readout for problems that only show on a real phone. Open with ?debug=1, or tap the version
+   number in Me five times (the home-screen app has no address bar). */
+var debugLines = [], debugOn = /[?&]debug=1/.test(location.search);
+function dbg(msg){
+  debugLines.push(new Date().toTimeString().slice(0,8)+" "+msg);
+  debugLines = debugLines.slice(-14);
+  renderDebug();
+}
+function renderDebug(){
+  var el = $("#debugBox");
+  el.hidden = !debugOn;
+  if(debugOn) el.textContent = "v"+APP_VERSION+" · home screen: "+(navigator.standalone===true)+" · recorder: "+!!window.MediaRecorder+"\n"+debugLines.join("\n");
+}
+
 
 /* =====================================================================
    TEXT-TO-SPEECH
@@ -2432,7 +2612,7 @@ function openTextModal(title, text, onSubmit){
     + '<h3 style="font-size:17px;margin-bottom:10px;">'+title+'</h3>'
     + (onSubmit ? '<p style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px;">Paste the text you copied from Settings on your other device.</p>'
                 : '<p style="font-size:12.5px;color:var(--ink-2);margin:0 0 10px;">Select all of this, copy it, then use Paste in Settings on the other device.</p>')
-    + '<textarea id="backupText" spellcheck="false" style="width:100%;height:160px;font-family:var(--font-mono);font-size:11px;background:var(--paper);color:var(--ink-1);border:1px solid var(--line);border-radius:var(--radius);padding:8px;resize:vertical;"></textarea>'
+    + '<textarea id="backupText" spellcheck="false" style="width:100%;height:160px;font-family:var(--font-mono);font-size:16px;background:var(--paper);color:var(--ink-1);border:1px solid var(--line);border-radius:var(--radius);padding:8px;resize:vertical;"></textarea>'
     + '<div class="btn-row" style="margin-top:12px;justify-content:flex-end;">'
     + (onSubmit ? '<button type="button" class="btn" id="backupGo">Load backup</button>' : '<button type="button" class="btn ghost" id="backupGo">Done</button>')
     + '</div>';
@@ -2458,6 +2638,9 @@ document.addEventListener("DOMContentLoaded", function(){
   setupSpeakingControls();
   setupRecordCompare();
   $("#appVersion").textContent = "Version "+APP_VERSION;
+  var versionTaps = 0;
+  $("#appVersion").onclick = function(){ if(++versionTaps%5===0){ debugOn = !debugOn; renderDebug(); } };
+  renderDebug();
 
   $all("#tabs button").forEach(function(b){ b.onclick=function(){ goto(b.dataset.view); }; });
   $all("[data-goto]").forEach(function(b){ b.onclick=function(){ goto(b.dataset.goto); }; });
