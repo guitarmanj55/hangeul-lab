@@ -1742,6 +1742,7 @@ function wordsForUnit(a){
 var seqPlayer = new Audio(), seqRun = 0;
 function stopLines(){ seqRun++; seqPlayer.onended = seqPlayer.onerror = null; seqPlayer.pause(); }
 function playLines(items, rate, onLine){
+  if(!hushRecorders()) return;
   stopLines();
   if(clipPlayer) clipPlayer.pause();
   var run = seqRun, k = 0;
@@ -1857,8 +1858,8 @@ function startRolePlay(wrap, d){
         + '<div class="btn-row rp-row"><button type="button" class="sound-btn" id="rpNative" aria-label="Hear the answer">🔊</button><button type="button" class="sound-btn" id="rpNativeSlow" aria-label="Hear the answer slowly">🐢</button>'
         + (recorded ? '<button type="button" class="btn ghost" id="rpBoth">▶ Answer, then mine</button>' : '')+'</div>'
         + '<div class="grade-row rp-marks"><button type="button" class="grade-btn again" id="rpAgain">Again<span class="k">comes back in reviews</span></button><button type="button" class="grade-btn good" id="rpGot">Got it<span class="k">said it right</span></button></div>';
-      $("#rpNative").onclick = function(){ roleRec.pause(); play([t.you]); };
-      $("#rpNativeSlow").onclick = function(){ roleRec.pause(); play([t.you], 0.7); };
+      $("#rpNative").onclick = function(){ play([t.you]); };
+      $("#rpNativeSlow").onclick = function(){ play([t.you], 0.7); };
       if(recorded) $("#rpBoth").onclick = function(){ roleRec.playPair(clipUrl(me.kr)); };
       $("#rpAgain").onclick = function(){ mark(false); };
       $("#rpGot").onclick = function(){ mark(true); };
@@ -2353,9 +2354,15 @@ function makeRecorder(h){
       timer = setTimeout(function(){ if(rec.state==="recording") rec.stop(); }, 6000);
     }).catch(function(e){ fail(mine, e); });
   }
-  var api = {supported:supported, toggle:toggle, playPair:playPair, pause:pause, reset:reset, busy:function(){ return status==="recording"; }};
+  var api = {supported:supported, toggle:toggle, playPair:playPair, pause:pause, reset:reset, busy:function(){ return status==="recording"; }, idle:function(){ return status==="idle"; }};
   recorders.push(api);
   return api;
+}
+/* One voice at a time: stop any recorder's playback. False while a mic is in use, so nothing plays into it. */
+function hushRecorders(){
+  if(recorders.some(function(r){ return !r.idle(); })) return false;
+  recorders.forEach(function(r){ r.pause(); });
+  return true;
 }
 /* Changing page silences everything and lets go of the microphone. */
 function stopAllAudio(){
@@ -2426,6 +2433,8 @@ function clipUrl(text){
 }
 var clipPlayer = null;
 function playClip(text, onMissing, onPlaying, rate){
+  if(!hushRecorders()) return;
+  stopLines();
   if(clipPlayer) clipPlayer.pause();
   if("speechSynthesis" in window) speechSynthesis.cancel();
   var a = new Audio(clipUrl(text)), failed = false;

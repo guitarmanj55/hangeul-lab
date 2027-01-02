@@ -79,7 +79,7 @@
 - [x] Installable on a phone home screen, working offline (web app manifest + service worker)
 
 ## Ideas
-- [ ] Different voices for the other person in each conversation (Min chosen for the café barista; 15 more lines and five voices to go)
+- [ ] Different voices for the other person in each conversation (the café barista has Min; five people and 12 lines to go: 3 of the 15 are made, see the ElevenLabs flow)
 - [ ] Automatic cross-device sync (needs a small backend; Copy/Paste covers it for now)
 - [ ] Numbers beyond the drill: phone numbers, dates (시월 이십이 일) and floors, maybe as review items
 - [ ] Typing feeds the reviews: a word typed right on its due day counts as a review

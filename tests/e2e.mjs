@@ -81,8 +81,18 @@ async function flow(page, { check }) {
   check('mic: a double tap asks once', await page.evaluate(() => mic.asked) === 1);
   await page.evaluate(() => mic.allow());
   await page.waitForFunction(() => /Stop/.test(document.querySelector('#rpRecord').textContent));
+  await page.evaluate(() => {
+    window.players = new Set();
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { players.add(this); return play.call(this); };
+  });
+  const sounding = () => page.evaluate(() => [...players].filter((a) => !a.paused).length);
+  await page.click('#rpHear');
+  check('mic: nothing plays into a recording', await sounding() === 0);
   await page.click('#rpRecord');
   await page.waitForSelector('#rpGot');
+  await page.click('#rpHear');
+  check('role-play: only one voice at a time', await sounding() === 1, String(await sounding()));
   check('mic: recording shows the answer and can be replayed', await shown(page, '#rpBoth') === 1);
   check('mic: released after recording', await page.evaluate(() => mic.opened === 1 && mic.stopped >= 1));
   await page.click('#rpGot');

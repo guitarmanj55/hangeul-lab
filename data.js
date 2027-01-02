@@ -434,7 +434,7 @@ var BEGINNER_WORDS = [
 
 /* Role-play conversations. who: "them" or "you". */
 var DIALOGUES = [
-  {id:"d_cafe",title:"At a café",them:"Staff",lines:[
+  {id:"d_cafe",title:"At a café",them:"Staff",voice:"Min",lines:[
     {who:"them",kr:"어서 오세요.",rm:"eoseo oseyo.",en:"Welcome."},
     {who:"you",kr:"아메리카노 하나 주세요.",rm:"amerikano hana juseyo.",en:"One americano, please."},
     {who:"them",kr:"따뜻한 거요, 아이스요?",rm:"ttatteutan geoyo, aiseuyo?",en:"Hot or iced?"},
