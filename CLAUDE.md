@@ -36,6 +36,8 @@ Content lives in `data.js`. Run `scripts/make_audio.py` with `C:\Users\OJacq\App
 Fonts are vendored in `fonts/` (no Google Fonts at runtime, so the app works offline), keeping only the Korean font slices whose characters appear in the app's text. New Korean text can need new slices: delete `fonts/`, run `node scripts/vendor-fonts.js . "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Serif+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"`, put the printed file names (with a `fonts/` prefix) in `FONTS` in `sw.js`, and bump `CACHE`. Glyphs not in a slice fall back to the phone's Korean font.
 
 ## Testing
+On the laptop, run unit tests and only the relevant browser check, one browser at a time. Leave the full browser suite to CI, and check it passed before calling a release done.
+
 Run `node --test` for the logic in `srs.js` and `korean.js` and the conversation clips (Node 24 is installed), and `node tests/e2e.mjs` for the phone check. Add every new page or state to `screens` there. Keep scheduling, migration and merge rules in `srs.js` with a test beside them.
 
 Click through all four bottom tabs (Today, Course, Practise, Me), the Course steps (meet, check, conversation, lesson) and each Practise tile. Serve the folder (`python -m http.server 8123`, with the full Python path above) rather than opening the file, so the service worker runs. Click through: Hangeul grid, a drill, syllable builder, vocab, numbers, typing, speaking, settings (calendar and forecast). Check both themes and a phone-width window.
