@@ -67,6 +67,30 @@
     return true;
   }
 
+  /* Role-play: split a conversation into turns. `before` is the other person's lines since your last
+     one, `you` your line. Closing lines that need no reply come last, with you = null. */
+  function roleTurns(lines){
+    var turns = [], before = [];
+    lines.forEach(function(l, i){
+      if(l.who==="you"){ turns.push({before:before, you:i}); before = []; }
+      else before.push(i);
+    });
+    if(before.length) turns.push({before:before, you:null});
+    return turns;
+  }
+  /* You mark your own line. A miss joins the reviews; a hit only counts if the line was already
+     in them and due. Returns true if anything changed. */
+  function markRoleLine(items, id, gotIt, now){
+    if(gotIt){
+      if(!isDue(items[id], now)) return false;
+      grade(items[id], 2, now);
+      return true;
+    }
+    if(!items[id]) items[id] = newCard();
+    grade(items[id], 0, now);
+    return true;
+  }
+
   /* Merge, not replace: for each item keep whichever copy was reviewed most recently, so moving
      progress between two devices in either direction never loses reviews. Items `isKnown` rejects
      (content that no longer exists) are skipped. Theme and daily cap stay as set on this device. */
@@ -143,7 +167,7 @@
   }
 
   var api = { DAY:DAY, REMINDER_DAYS:REMINDER_DAYS, newCard:newCard, markSeen:markSeen, isDue:isDue, isMastered:isMastered,
-    grade:grade, passAsFirstReview:passAsFirstReview, migrate:migrate, dayValue:dayValue, merge:merge, backupStatus:backupStatus,
+    grade:grade, passAsFirstReview:passAsFirstReview, roleTurns:roleTurns, markRoleLine:markRoleLine, migrate:migrate, dayValue:dayValue, merge:merge, backupStatus:backupStatus,
     dayKey:dayKey, logStudy:logStudy, seedStudyDays:seedStudyDays, longestStreak:longestStreak, dueForecast:dueForecast };
   if(typeof module!=="undefined" && module.exports) module.exports = api;
   else root.SRS = api;

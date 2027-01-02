@@ -182,3 +182,27 @@ test("merge keeps the busier copy of each study day", () => {
   SRS.merge(old, { items: {}, done: {} }, () => true);
   assert.deepEqual(old.studyDays, {});
 });
+
+const L = (s) => [...s].map((c) => ({ who: c === "y" ? "you" : "them" }));
+test("role-play turns keep doubled and closing lines", () => {
+  assert.deepEqual(SRS.roleTurns(L("tyytyt")), [
+    { before: [0], you: 1 }, { before: [], you: 2 }, { before: [3], you: 4 }, { before: [5], you: null }]);
+  assert.deepEqual(SRS.roleTurns(L("tytty")), [{ before: [0], you: 1 }, { before: [2, 3], you: 4 }]);
+  assert.deepEqual(SRS.roleTurns(L("yt")), [{ before: [], you: 0 }, { before: [1], you: null }]);
+});
+
+test("a missed line joins the reviews, a right one does not", () => {
+  const items = {}, now = 1e12;
+  assert.equal(SRS.markRoleLine(items, "dl_d_cafe_1", true, now), false);
+  assert.deepEqual(items, {});
+  assert.equal(SRS.markRoleLine(items, "dl_d_cafe_1", false, now), true);
+  assert.equal(items.dl_d_cafe_1.due, now + SRS.DAY / 2);
+});
+
+test("Got it only counts as a review when the line is due", () => {
+  const items = {}, now = 1e12;
+  SRS.markRoleLine(items, "x", false, now);
+  assert.equal(SRS.markRoleLine(items, "x", true, now + 1000), false);
+  assert.equal(SRS.markRoleLine(items, "x", true, now + SRS.DAY), true);
+  assert.equal(items.x.reps, 1);
+});
